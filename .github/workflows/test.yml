@@ -1,9 +1,6 @@
 name: test
 
-on:
-  push:
-  pull_request:
-    types: [ opened, reopened, synchronize ]
+on: push
 
 jobs:
   pytest:
@@ -11,24 +8,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ '3.8', '3.x' ]
+        python-version: ['3.8', 3.x]
 
     name: pytest ${{ matrix.python-version }}
     steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
 
-      - name: Set up CPython ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
-        with:
-          python-version: ${{ matrix.python-version }}
+    - name: Set up CPython ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
-        run: |
-          python -m pip install -e .[test]
+    - name: Install dependencies
+      run: |
+        python -m pip install -e .[test]
 
-      - name: Run tests
-        shell: bash
-        run: |
-          PYTHONPATH="$(pwd)" pytest -vs --cov=discord --cov-report term-missing:skip-covered
+    - name: Run tests
+      shell: bash
+      run: |
+        PYTHONPATH="$(pwd)" pytest -vs --cov=discord --cov-report term-missing:skip-covered
